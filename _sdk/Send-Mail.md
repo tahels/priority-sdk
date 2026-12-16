@@ -35,12 +35,12 @@ See also [Form Triggers](Form-Triggers ).
 
 ## Setting the Email Subject
 
-<span class="version-highlight">26.1</span> You can now specify a separate subject line by providing a second message number parameter in the MAILMSG command. 
+<span class="version-highlight">26.1</span> You can now specify a separate subject line by adding the MAILSUBJ keyword followed by a second message number in the MAILMSG command. 
 
 ### Syntax
 
 ```sql
-MAILMSG <body_message_num>,<subject_message_num> TO USER|EMAIL <recipient> ...;
+MAILMSG <body_message_num> MAILSUBJ <subject_message_num> TO USER|EMAIL <recipient> ...;
 ```
 
 Where:
@@ -49,11 +49,13 @@ Where:
 
 If the subject exceeds 250 characters, it will be automatically truncated.
 
+> **Note:** The message that generates the subject does not support the parameters `:PAR1`, `:PAR2` and `:PAR3`. The subject text is taken from the message as is.
+
 ### Example
 
 ```sql
 :EMAIL = 'user@example.com';
-MAILMSG 1,2 TO EMAIL :EMAIL;
+MAILMSG 1 MAILSUBJ 2 TO EMAIL :EMAIL;
 ```
 
 In this example:
